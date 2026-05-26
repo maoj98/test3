@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #1a1f36;
+    color: #f3f4f6;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #222842;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-bg-secondary border border-border-subtle rounded-lg overflow-hidden;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 bg-bg-tertiary border-b border-border-subtle flex items-center justify-between;
+  }
+
+  .panel-title {
+    @apply font-semibold text-text-primary text-sm;
+  }
+
+  .btn {
+    @apply px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-accent-blue text-white hover:bg-accent-blue-hover;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-tertiary text-text-primary border border-border-subtle hover:bg-border-subtle;
+  }
+
+  .btn-danger {
+    @apply bg-accent-red text-white hover:bg-red-600;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-bg-tertiary border border-border-subtle rounded-md text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-blue;
+  }
+
+  .code-block {
+    @apply font-mono text-sm bg-bg-tertiary p-3 rounded-md overflow-x-auto;
+  }
+
+  .tree-item {
+    @apply px-2 py-1 rounded text-sm cursor-pointer hover:bg-bg-tertiary transition-colors;
+  }
+
+  .tree-item-active {
+    @apply bg-accent-blue/20 text-accent-blue;
+  }
+}
+
+.cm-editor {
+  height: 100%;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+}
+
+.cm-scroller {
+  overflow: auto;
+}
+
+.cm-gutters {
+  background-color: #222842 !important;
+  border-right: 1px solid #374151 !important;
+}
+
+.cm-activeLineGutter {
+  background-color: #2a3150 !important;
+}
+
+.cm-tooltip {
+  background-color: #2a3150 !important;
+  border: 1px solid #374151 !important;
+}
+
+.cm-tooltip-autocomplete > ul > li[aria-selected='true'] {
+  background-color: #3b82f6 !important;
+}
